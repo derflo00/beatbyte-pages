@@ -1,5 +1,16 @@
 [
   {
+    "slug": "musik-bot-hoert-nichts",
+    "date": "2026-12-08",
+    "title": "Mein Musik-Bot hört nichts",
+    "teaser": "Er hört keine Aufnahme. Er misst sie nur – und setzt die Änderungen trotzdem selbst in meinem Reaper um.",
+    "type": "Artikel",
+    "category": "KI & Assistenten",
+    "series": "Grok-Protokoll",
+    "x_url": "",
+    "body": "beitraege/musik-bot-hoert-nichts/artikel.md"
+  },
+  {
     "slug": "direkt-am-server",
     "date": "2026-11-24",
     "title": "Direkt am Server",
