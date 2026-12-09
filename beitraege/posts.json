@@ -8,7 +8,11 @@
     "category": "KI & Assistenten",
     "series": "Grok-Protokoll",
     "x_url": "",
-    "body": "beitraege/grok-bot-musik-und-musikvideo/artikel.md"
+    "body": "beitraege/grok-bot-musik-und-musikvideo/artikel.md",
+    "image": "beitraege/grok-bot-musik-und-musikvideo/beitragsbild.jpg",
+    "image_w": 1200,
+    "image_h": 676,
+    "image_alt": "Standbild aus dem Musikvideo: Eine Frau und ein Mann sitzen in Campingstühlen am Strand bei Sonnenuntergang, der Mann spielt Gitarre; darüber der Schriftzug „I got you honey – Cover · Original von Ocie Elliott“"
   },
   {
     "slug": "musik-bot-hoert-nichts",
