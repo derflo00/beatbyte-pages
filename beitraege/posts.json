@@ -1,5 +1,16 @@
 [
   {
+    "slug": "grok-bot-musik-und-musikvideo",
+    "date": "2026-12-09",
+    "title": "Grok Bot hilft bei Musik und Musikvideo",
+    "teaser": "Von der Aufnahme in Reaper bis zum Musikvideo auf YouTube – mit Umwegen und einer Lizenzfrage.",
+    "type": "Artikel",
+    "category": "KI & Assistenten",
+    "series": "Grok-Protokoll",
+    "x_url": "",
+    "body": "beitraege/grok-bot-musik-und-musikvideo/artikel.md"
+  },
+  {
     "slug": "musik-bot-hoert-nichts",
     "date": "2026-12-08",
     "title": "Mein Musik-Bot hört nichts",
