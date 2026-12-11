@@ -68,6 +68,11 @@ input[type=text]:focus{border-color:var(--red);outline:3px solid #c59b3866}
 .small{font-size:.9rem;color:var(--muted)}
 .ghost{text-align:center;margin-top:1.4rem}
 [hidden]{display:none!important}
+.invite{text-align:center;border-color:var(--gold);border-top:5px solid var(--gold2);margin-top:1.6rem}
+.invite p{font-size:1.05rem;margin:.4rem 0 .8rem}
+.invite .big-emoji{font-size:2.2rem;line-height:1}
+.invite .invite-hint{font-size:.9rem;color:var(--muted);margin-top:.7rem}
+.invite .sign{font:italic 600 1.3rem/1.3 var(--serif);color:var(--red);margin:.9rem 0 0}
 footer{border-top:2px solid var(--gold);padding:1rem 0 1.5rem;font-size:.85rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 footer a{color:var(--red)}
@@ -139,6 +144,13 @@ footer a{color:var(--red)}
       <button type="button" class="btn big" id="hideBtn" hidden>🙈 Wieder verdecken</button>
     </div>
     <p class="small" style="margin-top:1rem">Bitte nicht verraten – es soll eine Überraschung bleiben. 🤫</p>
+  </div>
+  <div class="card invite" id="homeInvite">
+    <div class="big-emoji" aria-hidden="true">🎶</div>
+    <p>Schön, dass du auf meiner neuen Homepage bist! Schau dich gerne ein wenig um – hier findest du auch ein Video von mir.</p>
+    <div class="actions"><a class="btn primary big" href="https://beatbyte.at/#musik" target="_blank" rel="noopener">▶ Zum Video auf meiner Homepage</a></div>
+    <p class="small invite-hint">Das Video findest du auf der Startseite im Bereich „Musik“.</p>
+    <p class="sign">Liebe Grüße, Florian</p>
   </div>
   <p class="ghost small"><a href="/wichteln/" id="newRoundLink">Eine eigene neue Runde starten</a></p>
 </section>
