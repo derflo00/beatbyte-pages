@@ -34,6 +34,8 @@
   .cost tr.sum td { font-weight: 700; background: #eef3ff; } .cost tr.sub td:first-child { padding-left: 1.4em; color: #555; }
   .cost tr.h td { font-size: .78em; color: #888; text-transform: uppercase; letter-spacing: .04em; background: #fafbfd; }
   .cost small { display: block; color: #777; margin-top: .55em; font-size: .76em; line-height: 1.35; }
+  .cost td small { display: inline; color: #777; font-size: .82em; margin: 0; }
+  .cost .evasum { display: flex; gap: .5em; margin-bottom: .6em; }
   .pres { margin: 1.2em auto 0; width: min(96vw, 720px); background: #f4f6fb; border-radius: 14px; padding: 1em .9em; box-sizing: border-box; text-align: left; }
   .pres h2 { margin: 0 0 .5em; font-size: 1.2em; text-align: center; }
   .pres .row { display: flex; justify-content: space-between; padding: .25em 0; background: #fff; border-radius: 8px; padding: .5em .7em; margin-bottom: .4em; }
@@ -54,6 +56,10 @@
 <div class="cfg"><label>Preis €/kWh<input id="cprice" type="number" inputmode="decimal" step="0.01" min="0"></label><label>Ladeverlust (Annahme)<input id="closs" type="text" readonly tabindex="-1" style="background:#f0f0f0;color:#555"></label></div>
 <table id="ctab"></table>
 <small id="cnote"></small></div>
+<div class="cost" id="eva" hidden><h2>🔌 Ladungen bei EVA</h2>
+<div class="evasum"><div class="kpi"><b id="evaN">–</b><span>Ladungen</span></div><div class="kpi"><b id="evaAkku">–</b><span>kWh Akku</span></div><div class="kpi"><b id="evaWall">–</b><span>kWh Wall</span></div></div>
+<table id="evatab"></table>
+<small id="evanote"></small></div>
 <div class="pres" id="pres" hidden><h2>🏠 Anwesenheit (Auto)</h2>
 <div class="row"><span>BRO gerade</span><b id="pnow">–</b></div>
 <div class="row"><span>Netzbezug während „Auto weg“ (7 Tage)</span><b id="paway">–</b></div>
@@ -118,7 +124,7 @@ function showEnergy(d){
   const last=d.current||(d.blocks.length?d.blocks[d.blocks.length-1]:null);
   document.getElementById('kNow').textContent=d.blocks.length?kW(d.blocks[d.blocks.length-1][3]):'–';
   document.getElementById('etime').textContent='Stand '+fD(d.gen)+' '+fT(d.gen)+' · Balken: Ø Netzbezug je '+(range>24?'Stunde':'15 min')+' (Einspeisung negativ) · grau: Stundenwerte Shelly Cloud · rosa: Auto weg · Zeiten Wien';
-  draw(); showCost(); showPresence(d);
+  draw(); showCost(); showEva(d); showPresence(d);
 }
 function draw(){
   const d=ED; if(!d||!window.Chart) return;
@@ -183,7 +189,7 @@ function showCost(){
   const [f,t,lbl]=P[CP], r=costCalc(c,Math.max(f,c.t0||0),t), rest=Math.max(0,r.G-r.Tg);
   const row=(a,b,cl)=>'<tr'+(cl?' class="'+cl+'"':'')+'><td>'+a+'</td><td class="n">'+b+'</td></tr>';
   document.getElementById('ctab').innerHTML=
-    row('Tesla (nur Florian)','', 'h')+
+    row('Tesla daheim (nur Florian)','', 'h')+
     row('Tesla geladen gesamt',kwh(r.T))+row('davon aus dem Netz',kwh(r.Tg),'sub')+row('davon aus PV (0 €)',kwh(r.T-r.Tg),'sub')+
     row('Tesla Kosten (Netzanteil)',eur(r.Tg*price))+
     row('Haus (50 : 50)','', 'h')+
@@ -192,12 +198,35 @@ function showCost(){
     row('Summe','', 'h')+
     row('Florian gesamt (Tesla + ½ Rest)',eur(r.Tg*price+rest*price/2),'sum')+row('Heidrun (½ Rest)',eur(rest*price/2),'sum')+
     row('Einspeisung (nicht aufgeteilt)',kwh(r.E));
-  const ns=c.sessions.filter(s=>(s.end||s.start)>=f&&s.start<t).length;
+  const inP=s=>(s.end||s.start)>=f&&s.start<t, home=s=>!s.loc||s.loc==='home'||s.loc==='nogps';
+  const ns=c.sessions.filter(s=>inP(s)&&home(s)).length, nx=c.sessions.filter(s=>inP(s)&&!home(s)).length;
   const fd=ts=>ts?fD(ts)+' '+fT(ts):'–';
-  document.getElementById('cnote').textContent='Zeitraum '+lbl+' · Messung ab '+fd(c.t0)+', Tesla-Erfassung ab '+fd(c.tesla_since)+' · '+ns+' Ladesitzung(en). '+
+  document.getElementById('cnote').textContent='Zeitraum '+lbl+' · Messung ab '+fd(c.t0)+', Tesla-Erfassung ab '+fd(c.tesla_since)+' · '+ns+' Ladesitzung(en) daheim'+(nx?' ('+nx+' Ladung(en) bei EVA/unterwegs nicht enthalten)':'')+'. '+
     'Annahmen: Tesla-Energie = „charge_energy_added“ (batterieseitig) je Sitzung + '+num(lp,0)+' % Ladeverlust, zeitlich verteilt nach der gemessenen Ladeleistung (Abfrage alle 3 min beim Laden). '+
     'Der Zähler misst saldiert: pro Minute zählt beim Tesla höchstens so viel als Netzstrom, wie gerade bezogen wurde; der Rest gilt als PV-Strom (0 €). '+
     'Preis-Startwert aus config.json; eine Änderung hier gilt nur in diesem Browser.';
+}
+// ---- Ladungen bei EVA (eigene Liste, nicht in der Heim-Abrechnung; keine Standortdaten im JSON) ----
+function showEva(d){
+  const el=document.getElementById('eva'), p=d&&d.places&&d.places.eva; if(!p){ el.hidden=true; return; }
+  el.hidden=false;
+  const k=x=>x==null?'–':num(x,2), mn=m=>{ const [y,mo]=m.split('-'); return new Date(Date.UTC(+y,+mo-1,15)).toLocaleDateString('de-AT',{month:'long',year:'numeric'}); };
+  document.getElementById('evaN').textContent=p.total.n; document.getElementById('evaAkku').textContent=k(p.total.akku_kwh); document.getElementById('evaWall').textContent=k(p.total.wall_kwh);
+  const tr=(a,b,cl)=>'<tr'+(cl?' class="'+cl+'"':'')+'><td>'+a+'</td><td class="n">'+b+'</td></tr>';
+  let h=tr('Ladung · Zeit (Wien) · Akku','kWh Akku / Wall','h');
+  if(!p.sessions.length) h+=tr('Noch keine Ladung bei EVA erfasst','');
+  for(const s of p.sessions.slice().reverse()){
+    const dur=s.end&&s.start?Math.round((s.end-s.start)/60):null, dh=dur==null?'':' · '+Math.floor(dur/60)+' h '+String(dur%60).padStart(2,'0')+' min';
+    const soc=(s.soc0!=null&&s.soc1!=null)?'<br><small>'+s.soc0+' % → '+s.soc1+' %'+dh+(s.open?' · lädt noch':'')+'</small>':'';
+    h+=tr(fD(s.start)+' '+fT(s.start)+' – '+(s.end?fD(s.end)+' '+fT(s.end):'…')+soc, k(s.akku_kwh)+' / '+k(s.wall_kwh));
+  }
+  for(const m of p.months) h+=tr('Summe '+mn(m.month)+' ('+m.n+')',k(m.akku_kwh)+' / '+k(m.wall_kwh)+' kWh','sub');
+  h+=tr('Gesamt bei EVA ('+p.total.n+')',k(p.total.akku_kwh)+' / '+k(p.total.wall_kwh)+' kWh','sum');
+  document.getElementById('evatab').innerHTML=h;
+  const a=d.away&&d.away.total;
+  document.getElementById('evanote').textContent='Diese Ladungen zählen NICHT zur Heim-Abrechnung (Tesla-Netz/PV, Haus 50 : 50 mit Heidrun). '+
+    'kWh Akku = „charge_energy_added“ laut Auto; kWh Wall = aus Spannung × Strom des Autos gemessen (inkl. Ladeverlust). Ende = letzte Ladeprobe (alle 3 min). '+
+    (a&&a.n?'Weitere Ladungen unterwegs (nicht EVA): '+a.n+' · '+k(a.akku_kwh)+' kWh Akku, ebenfalls nicht in der Heim-Abrechnung. ':'')+(d.loc_note||'');
 }
 document.getElementById('cprice').addEventListener('input',e=>{ localStorage.setItem('bb_price',e.target.value); showCost(); });
 document.querySelectorAll('#cper button').forEach(b=>b.addEventListener('click',()=>{
