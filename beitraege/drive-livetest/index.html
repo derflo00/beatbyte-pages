@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwei Bots, eine falsche Entwarnung – Florian Kronsteiner</title>
+<meta name="description" content="Meine Assistenten sagten, Google Drive sei eingeschränkt. Erst ein Live-Test zeigte: Sie sahen alles.">
+<meta name="theme-color" content="#1a120d">
+<link rel="canonical" href="https://beatbyte.at/beitraege/drive-livetest/">
+<link rel="alternate" type="application/rss+xml" title="Beiträge – Florian Kronsteiner" href="https://beatbyte.at/beitraege/feed.xml">
+<meta property="og:title" content="Zwei Bots, eine falsche Entwarnung – Florian Kronsteiner">
+<meta property="og:description" content="Meine Assistenten sagten, Google Drive sei eingeschränkt. Erst ein Live-Test zeigte: Sie sahen alles.">
+<meta property="og:url" content="https://beatbyte.at/beitraege/drive-livetest/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://beatbyte.at/beitraege/drive-livetest/beitragsbild.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="wrap">
+<nav class="top" aria-label="Hauptnavigation">
+<a class="brand" href="/">FLORIAN<span>·</span>KRONSTEINER</a>
+<ul><li><a href="/#beitraege">Beiträge</a></li><li><a href="/#musik">Musik</a></li><li><a href="/#smart-home">Smart Home</a></li><li><a href="/#kontakt">Kontakt</a></li></ul>
+</nav>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<p class="meta"><time datetime="2026-12-22">22.12.2026</time> · <a href="/beitraege/#ki-assistenten">KI &amp; Assistenten</a> · Grok-Protokoll</p>
+<h1>Zwei Bots, eine falsche Entwarnung</h1>
+<img class="hero-img" src="/beitraege/drive-livetest/beitragsbild.jpg" alt="Illustration: offenstehender Cloud-Ordner-Tresor mit rotem Schloss, davor zwei überraschte KI-Bots mit Lupe" width="1280" height="720" decoding="async">
+<div class="body">
+<p><em>Meine Assistenten sagten, Google Drive sei eingeschränkt. Erst ein Live-Test zeigte: Sie sahen alles.</em></p>
+<p>Anfang November habe ich hier beschrieben, wie ich <a href="https://beatbyte.at/beitraege/ein-klick/" target="_blank" rel="noopener">fast mit einem Klick meinem KI-Assistenten alle meine Google Docs gegeben hätte</a>. Ich wollte meinen Bots nur ein einzelnes Dokument freigeben. Der Berechtigungsbildschirm für den Google-Docs-Connector verlangte aber Vollzugriff auf alle Dokumente. Ich habe abgelehnt. Der Google-Docs-Connector ist bis heute nicht verbunden.</p>
+<h2>Die Entwarnung</h2>
+<p>Am 21. Dezember wollte ich es genau wissen und habe nach dem tatsächlichen Status der Google-Drive-Verbindung gefragt. Zwei meiner Bots haben das unabhängig voneinander geprüft. Beide haben Statusanzeigen und Tool-Beschreibungen gelesen. Beide kamen zum selben Ergebnis: Google Drive sei nur eingeschränkt verbunden und sehe nur Dateien, die die Bots selbst angelegt haben. An Google Docs komme man nicht heran.</p>
+<p>Das klang beruhigend. Auf dieser Basis war sogar schon ein Social-Media-Entwurf fertig.</p>
+<h2>Der Live-Test</h2>
+<p>Mir ist aber aufgefallen, dass die Bots trotzdem auf alle Dateien zugreifen konnten. Also habe ich nachgehakt und einen direkten Test in Google Drive verlangt.</p>
+<p>Das Ergebnis: Über die aktive Google-Drive-Verbindung ist mein gesamtes Drive sichtbar. Alte Ordner, die ich selbst angelegt habe, Fotos, Tabellen, eigene und geteilte Google Docs. Lesbar, mit Bearbeitungs- und Freigaberechten.</p>
+<p>Der separate Google-Docs-Connector ist weiterhin nicht verbunden. Die Bots können Docs-Inhalte also nicht direkt im Dokument bearbeiten. Sehen und lesen können sie die Dokumente über Google Drive aber trotzdem.</p>
+<h2>Was schiefgelaufen ist</h2>
+<p>Beide Bots haben sich auf Beschreibungen und Statusanzeigen verlassen, statt den tatsächlichen Zugriff auszuprobieren. Dass sie sich einig waren, hat die Sache nicht richtiger gemacht, nur überzeugender.</p>
+<h2>Zwei Regeln, die ich mitnehme</h2>
+<ol><li><strong>Eine abgelehnte Integration schützt nicht automatisch die Daten.</strong> Dieselben Dateien können über eine andere Verbindung offenliegen. Berechtigungen prüfe ich deshalb direkt im Google-Konto.</li><li><strong>Bei Sicherheits- und Zugriffsfragen zählt nur der Live-Test.</strong> Auch wenn sich zwei KI-Assistenten einig sind: Die Beschreibung ist keine Prüfung.</li></ol>
+</div>
+<div class="foot">
+<div class="related"><h2>Weiterlesen</h2><ul><li><a href="/beitraege/grok-bot-musik-und-musikvideo/">Grok Bot hilft bei Musik und Musikvideo</a></li><li><a href="/beitraege/musik-bot-hoert-nichts/">Mein Musik-Bot hört nichts</a></li></ul></div>
+<nav class="pager" aria-label="Weitere Beiträge"><span></span><a href="/beitraege/grok-bot-musik-und-musikvideo/">Grok Bot hilft bei Musik und Musikvideo →</a></nav>
+<p class="note"><a href="/beitraege/">← Alle Beiträge</a></p>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 Florian Kronsteiner · St. Michael i. O.</span><span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span></div></footer>
+</body>
+</html>
