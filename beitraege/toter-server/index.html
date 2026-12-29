@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum ein toter Server nicht melden kann, dass er tot ist – Florian Kronsteiner</title>
+<meta name="description" content="Mein Homeserver war zwei Stunden offline, und mein Server-Alarm blieb still. Seitdem überwacht ein externer Dienst, ob noch Lebenszeichen kommen.">
+<meta name="theme-color" content="#1a120d">
+<link rel="canonical" href="https://beatbyte.at/beitraege/toter-server/">
+<link rel="alternate" type="application/rss+xml" title="Beiträge – Florian Kronsteiner" href="https://beatbyte.at/beitraege/feed.xml">
+<meta property="og:title" content="Warum ein toter Server nicht melden kann, dass er tot ist – Florian Kronsteiner">
+<meta property="og:description" content="Mein Homeserver war zwei Stunden offline, und mein Server-Alarm blieb still. Seitdem überwacht ein externer Dienst, ob noch Lebenszeichen kommen.">
+<meta property="og:url" content="https://beatbyte.at/beitraege/toter-server/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://beatbyte.at/beitraege/toter-server/beitragsbild.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="wrap">
+<nav class="top" aria-label="Hauptnavigation">
+<a class="brand" href="/">FLORIAN<span>·</span>KRONSTEINER</a>
+<ul><li><a href="/#beitraege">Beiträge</a></li><li><a href="/#musik">Musik</a></li><li><a href="/#smart-home">Smart Home</a></li><li><a href="/#kontakt">Kontakt</a></li></ul>
+</nav>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<p class="meta"><time datetime="2026-12-29">29.12.2026</time> · <a href="/beitraege/#ki-assistenten">KI &amp; Assistenten</a> · Grok-Protokoll</p>
+<h1>Warum ein toter Server nicht melden kann, dass er tot ist</h1>
+<img class="hero-img" src="/beitraege/toter-server/beitragsbild.jpg" alt="Illustration: Ein kleiner Homeserver sendet ein leuchtendes Herzschlagsignal, das abbricht; daneben schlägt ein externer Alarmgeber Alarm" width="1280" height="720" decoding="async">
+<div class="body">
+<p><em>Mein Homeserver war zwei Stunden offline, und mein Server-Alarm blieb still. Seitdem überwacht ein externer Dienst, ob noch Lebenszeichen kommen.</em></p>
+<h2>Der stille Alarm</h2>
+<p>Am 24. Dezember war mein Homeserver rund zwei Stunden komplett offline. Lokale Dienste darauf funktionierten nicht – aber mein eingerichteter Server-Alarm blieb komplett still.</p>
+<p>Der Grund ist im Nachhinein fast peinlich simpel: Der Alarm-Webhook wird vom Server selbst verschickt. Wenn der Server abstürzt oder keinen Strom mehr hat, kann er natürlich auch keine Warnung mehr absetzen.</p>
+<h2>Die Übergangslösung</h2>
+<p>Eine Übergangslösung davor war eine stündliche Routine, bei der mein KI-Bot aktiv nachsieht, ob der Server noch erreichbar ist. Funktioniert zwar, hat aber zwei Haken: Stündliches Polling verbraucht KI-Tokens im Leerlauf, und im Ernstfall erfährt man bis zu eine Stunde zu spät vom Ausfall.</p>
+<h2>Ein Dead Man&#x27;s Switch statt Polling</h2>
+<p>Die saubere Lösung haben wir noch am selben Tag umgesetzt – ein klassischer Dead Man&#x27;s Switch statt Polling: Ein winziger Cronjob auf dem Homeserver schickt alle 5 Minuten einen simplen Ping an Healthchecks.io. Bleibt das Lebenszeichen aus (5 Minuten Intervall plus 5 Minuten Kulanz), schlägt der externe Dienst spätestens nach etwa 10 Minuten Alarm – per Webhook direkt an meinen IT-Bot (plus E-Mail). Der Bot prüft beim Aufwachen kurz selbst gegen und meldet mir sowohl den Ausfall als auch die Rückkehr.</p>
+<h2>Das Ergebnis</h2>
+<p>Die stündliche Bot-Routine ist pausiert. Ergebnis: 0 KI-Tokens im Leerlauf, sechsmal schnellere Warnung und ein Alarm, der auch dann zuverlässig auslöst, wenn der Server komplett weg ist.</p>
+</div>
+<div class="foot">
+<div class="related"><h2>Weiterlesen</h2><ul><li><a href="/beitraege/drive-livetest/">Zwei Bots, eine falsche Entwarnung</a></li><li><a href="/beitraege/grok-bot-musik-und-musikvideo/">Grok Bot hilft bei Musik und Musikvideo</a></li></ul></div>
+<nav class="pager" aria-label="Weitere Beiträge"><span></span><a href="/beitraege/drive-livetest/">Zwei Bots, eine falsche Entwarnung →</a></nav>
+<p class="note"><a href="/beitraege/">← Alle Beiträge</a></p>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 Florian Kronsteiner · St. Michael i. O.</span><span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span></div></footer>
+</body>
+</html>

@@ -1,5 +1,20 @@
 [
   {
+    "slug": "toter-server",
+    "date": "2026-12-29",
+    "title": "Warum ein toter Server nicht melden kann, dass er tot ist",
+    "teaser": "Mein Homeserver war zwei Stunden offline, und mein Server-Alarm blieb still. Seitdem überwacht ein externer Dienst, ob noch Lebenszeichen kommen.",
+    "type": "Artikel",
+    "category": "KI & Assistenten",
+    "series": "Grok-Protokoll",
+    "x_url": "",
+    "body": "beitraege/toter-server/artikel.md",
+    "image": "beitraege/toter-server/beitragsbild.jpg",
+    "image_w": 1280,
+    "image_h": 720,
+    "image_alt": "Illustration: Ein kleiner Homeserver sendet ein leuchtendes Herzschlagsignal, das abbricht; daneben schlägt ein externer Alarmgeber Alarm"
+  },
+  {
     "slug": "drive-livetest",
     "date": "2026-12-22",
     "title": "Zwei Bots, eine falsche Entwarnung",

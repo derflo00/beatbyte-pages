@@ -6,6 +6,14 @@
   <description>Artikel zu Technik, KI und Smart Home von Florian Kronsteiner.</description>
   <language>de-at</language>
   <item>
+    <title>Warum ein toter Server nicht melden kann, dass er tot ist</title>
+    <link>https://beatbyte.at/beitraege/toter-server/</link>
+    <guid isPermaLink="true">https://beatbyte.at/beitraege/toter-server/</guid>
+    <pubDate>Tue, 29 Dec 2026 12:00:00 +0100</pubDate>
+    <description>Mein Homeserver war zwei Stunden offline, und mein Server-Alarm blieb still. Seitdem überwacht ein externer Dienst, ob noch Lebenszeichen kommen.</description>
+    <enclosure url="https://beatbyte.at/beitraege/toter-server/beitragsbild.jpg" type="image/jpeg" length="0" />
+  </item>
+  <item>
     <title>Zwei Bots, eine falsche Entwarnung</title>
     <link>https://beatbyte.at/beitraege/drive-livetest/</link>
     <guid isPermaLink="true">https://beatbyte.at/beitraege/drive-livetest/</guid>
